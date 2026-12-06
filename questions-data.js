@@ -5,10 +5,16 @@
 // - badges: short tags for the answer type, time limit and reward
 // - answer, time, reward: used in the copied message
 // - rules: rules for the hider. Shown once on screen and added to every message
-// - fill: a line the seekers fill in before they send. Items can override it
+// - fill: lines the seekers fill in before they send. Items can override it.
+//     Each [word] is a gap. The text before the colon is the field label,
+//     so write it as a noun phrase that reads well in both places.
+//     [word?] is an optional gap: the line is left out if it is empty.
+//     {thing} and {Thing} are replaced with the thing the question names.
+//     [place] gaps get a "Use my location" button. [number] gaps get a number pad.
+// - hints: hint text for a gap, by its word. Items can override it
 // - seekerNote: help for the person using the app. Shown on screen only
 //
-// Each item has a title, question, icon and optional note, fill and answer.
+// Each item has a title, question, icon and optional note, fill, hints and answer.
 // The item note is shown on screen and added to the message.
 //
 // The copied message must hold all the information the hider needs to answer.
@@ -23,7 +29,7 @@ const RIVER_MAP = `See the ${link('https://content.tfl.gov.uk/riverservices-map.
 
 export const questionsData = {
     matching: {
-        color: '#232F41',
+        color: '#54319f',
         textColor: '#ffffff', // Text and icon colour on the category colour (contrast 4.5:1 or more)
         icon: 'join',
         title: 'MATCHING',
@@ -32,10 +38,10 @@ export const questionsData = {
         answer: 'yes or no',
         time: '5 minutes',
         reward: 'Then draw 3 cards and keep 1.',
-        fill: 'Mine is: [fill in]',
+        fill: 'My {thing}: [name]',
         rules: [
             OUTSIDE,
-            'The question counts even if there is none in the game area.'
+            'This question still counts if there are none in the game area.'
         ],
         questions: [
             {
@@ -44,21 +50,22 @@ export const questionsData = {
                     {
                         title: 'Train service',
                         question: 'Does the train I am on stop at your station?',
-                        fill: 'My train: [line] towards [last stop]',
+                        fill: "My train line: [line]\nMy train's last stop: [station]",
                         icon: 'directions_transit'
                     },
                     {
                         title: 'Station name length',
                         question: "Is your station's name the same length as mine?",
-                        fill: 'Mine is: [station name] ([number] characters)',
-                        note: 'Count every letter, space and hyphen. Include the word "Station".',
+                        fill: "My station: [name]\nLength of my station's name: [number] characters",
+                        hints: { number: 'Count letters, spaces and hyphens.' },
+                        note: 'Count letters, spaces and hyphens. Include the word "Station".',
                         icon: 'text_fields'
                     },
                     {
                         title: 'Night Tube service',
                         question: 'Does your station have the same Night Tube service as mine?',
-                        fill: 'My station: [station name]',
-                        note: `See the ${link('https://content.tfl.gov.uk/standard-night-tube-map.pdf', 'Night Tube map')}. Ignore short-term closures.`,
+                        fill: 'My station: [name]',
+                        note: `See the ${link('https://content.tfl.gov.uk/standard-night-tube-map.pdf', 'Night Tube map')}. Ignore closures for engineering work.`,
                         icon: 'owl'
                     },
                     {
@@ -80,7 +87,7 @@ export const questionsData = {
                     {
                         title: 'Commercial airport',
                         question: 'Is your nearest commercial airport the same as mine?',
-                        note: 'It must have flights on Google Flights.',
+                        note: 'Only count airports with flights on Google Flights.',
                         icon: 'flight'
                     }
                 ]
@@ -96,13 +103,13 @@ export const questionsData = {
                     {
                         title: 'Postcode area',
                         question: 'Is your postcode area the same as mine?',
-                        note: 'The area is the first letters. In WC2N 5DS, it is WC.',
+                        note: 'This is the letters at the start. For WC2N 5DS, it is WC.',
                         icon: 'local_post_office'
                     },
                     {
                         title: 'Postcode district',
                         question: 'Is your postcode district the same as mine?',
-                        note: 'The district is the first half. In WC2N 5DS, it is WC2N.',
+                        note: 'This is the first half. For WC2N 5DS, it is WC2N.',
                         icon: 'local_post_office'
                     }
                 ]
@@ -113,7 +120,7 @@ export const questionsData = {
                     {
                         title: 'Landmass',
                         question: 'Is your landmass the same as mine?',
-                        note: `Land on each side of a river or canal is a different landmass. For example, the north and south banks of the Thames. See the ${link('https://canoelondon.com/wordpress/wp-content/uploads/2012/02/London_waterways.pdf', 'London waterways map')}.`,
+                        note: `A river or canal splits the land. The north and south banks of the Thames are different landmasses. See the ${link('https://canoelondon.com/wordpress/wp-content/uploads/2012/02/London_waterways.pdf', 'London waterways map')}.`,
                         icon: 'terrain'
                     },
                     {
@@ -130,7 +137,7 @@ export const questionsData = {
                     {
                         title: 'Street or path',
                         question: 'Is your nearest street or path the same as mine?',
-                        note: 'A street ends where its name changes. "East" and "West" count as different names.',
+                        note: 'A street ends where its name changes. For example, East Road and West Road are different streets.',
                         icon: 'follow_the_signs'
                     }
                 ]
@@ -171,7 +178,7 @@ export const questionsData = {
                     {
                         title: 'Golf course',
                         question: 'Is your nearest golf course the same as mine?',
-                        note: `Full outdoor courses only. Not mini golf or driving ranges. ${PIN}`,
+                        note: `Only count full outdoor courses, not mini golf or driving ranges. ${PIN}`,
                         icon: 'golf_course'
                     }
                 ]
@@ -194,7 +201,7 @@ export const questionsData = {
                     {
                         title: 'Foreign consulate',
                         question: 'Is your nearest foreign consulate the same as mine?',
-                        note: `Not honorary consulates. ${PIN}`,
+                        note: `Do not count honorary consulates. ${PIN}`,
                         icon: 'passport'
                     }
                 ]
@@ -202,8 +209,8 @@ export const questionsData = {
         ]
     },
     measuring: {
-        color: '#4DA266',
-        textColor: '#0b0c0c', // Text and icon colour on the category colour (contrast 4.5:1 or more)
+        color: '#0f7a52',
+        textColor: '#ffffff', // Text and icon colour on the category colour (contrast 4.5:1 or more)
         icon: 'straighten',
         title: 'MEASURING',
         description: '"Compared to me, are you closer to or further from ___?"',
@@ -211,7 +218,7 @@ export const questionsData = {
         answer: 'closer or further',
         time: '5 minutes',
         reward: 'Then draw 3 cards and keep 1.',
-        fill: 'My distance to the nearest one: [distance]',
+        fill: 'My distance to {thing}: [distance]',
         rules: [OUTSIDE],
         questions: [
             {
@@ -220,7 +227,7 @@ export const questionsData = {
                     {
                         title: 'Rail station',
                         question: 'Compared to me, are you closer to or further from a rail station?',
-                        note: 'Tube, DLR and National Rail stations count.',
+                        note: 'Count Tube, DLR and National Rail stations.',
                         icon: 'train'
                     },
                     {
@@ -242,13 +249,13 @@ export const questionsData = {
                     {
                         title: 'High-speed train line',
                         question: 'Compared to me, are you closer to or further from a high-speed train line?',
-                        note: "This means the main lines out of Paddington, St Pancras, King's Cross and Euston.",
+                        note: "This means the main lines from Paddington, St Pancras, King's Cross and Euston.",
                         icon: 'directions_railway'
                     },
                     {
                         title: 'Commercial airport',
                         question: 'Compared to me, are you closer to or further from a commercial airport?',
-                        note: 'It must have flights on Google Flights.',
+                        note: 'Only count airports with flights on Google Flights.',
                         icon: 'flight'
                     }
                 ]
@@ -274,15 +281,16 @@ export const questionsData = {
                     {
                         title: 'Sea level',
                         question: 'Compared to me, are you closer to or further from sea level?',
-                        fill: 'My height above sea level: [metres]',
+                        fill: 'My height above sea level: [number] metres',
+                        hints: { number: 'Use an app that shows your height, for example a compass app.' },
                         answer: 'closer, further, or "too close to tell"',
-                        note: 'If the heights are too close to tell, say so. The question still counts.',
+                        note: 'If you cannot tell, answer "too close to tell". The question still counts.',
                         icon: 'altitude'
                     },
                     {
                         title: 'Body of water',
                         question: 'Compared to me, are you closer to or further from a body of water?',
-                        note: 'Any water with a name on Google Maps. Not pools.',
+                        note: 'Count any water with a name on Google Maps. Do not count swimming pools.',
                         icon: 'water'
                     },
                     {
@@ -329,7 +337,7 @@ export const questionsData = {
                     {
                         title: 'Golf course',
                         question: 'Compared to me, are you closer to or further from a golf course?',
-                        note: `Full outdoor courses only. Not mini golf or driving ranges. ${PIN}`,
+                        note: `Only count full outdoor courses, not mini golf or driving ranges. ${PIN}`,
                         icon: 'golf_course'
                     }
                 ]
@@ -352,7 +360,7 @@ export const questionsData = {
                     {
                         title: 'Foreign consulate',
                         question: 'Compared to me, are you closer to or further from a foreign consulate?',
-                        note: `Not honorary consulates. ${PIN}`,
+                        note: `Do not count honorary consulates. ${PIN}`,
                         icon: 'passport'
                     }
                 ]
@@ -360,7 +368,7 @@ export const questionsData = {
         ]
     },
     radar: {
-        color: '#F6793C',
+        color: '#f47738',
         textColor: '#0b0c0c', // Text and icon colour on the category colour (contrast 4.5:1 or more)
         icon: 'radar',
         title: 'RADAR',
@@ -369,8 +377,10 @@ export const questionsData = {
         answer: 'yes or no',
         time: '5 minutes',
         reward: 'Then draw 2 cards and keep 1.',
-        fill: 'I am at: [location]',
-        rules: ['Answer for where you are now, not for your whole hiding zone.'],
+        fill: 'My location: [place?]',
+        hints: { place: 'The hider can already see your location. Add it if you want to be exact.' },
+        seekerNote: 'The hider can already see your location, so you do not need to send it.',
+        rules: ['Answer for where you are now, not for all of your hiding zone.'],
         gridCols: 2,
         questions: [
             {
@@ -388,8 +398,8 @@ export const questionsData = {
         ]
     },
     thermometer: {
-        color: '#FFBF40',
-        textColor: '#0b0c0c', // Text and icon colour on the category colour (contrast 4.5:1 or more)
+        color: '#1d70b8',
+        textColor: '#ffffff', // Text and icon colour on the category colour (contrast 4.5:1 or more)
         icon: 'thermostat',
         title: 'THERMOMETER',
         description: '"We have travelled ___. Are we hotter or colder?"',
@@ -397,9 +407,9 @@ export const questionsData = {
         answer: 'hotter (we are closer to you) or colder (we are further away)',
         time: '5 minutes',
         reward: 'Then draw 2 cards and keep 1.',
-        fill: 'Start: [location]\nEnd: [location]',
+        fill: 'Our start point: [place]\nOur end point: [place]',
         rules: ['Measure in a straight line from start to end.'],
-        seekerNote: 'Select Start when you set off. Select End when you have travelled the distance.',
+        seekerNote: 'Choose a distance when you set off. When you have travelled that far, choose it again to ask the question.',
         questions: [
             {
                 items: [
@@ -411,23 +421,23 @@ export const questionsData = {
         ]
     },
     photo: {
-        color: '#81B5CD',
-        textColor: '#0b0c0c', // Text and icon colour on the category colour (contrast 4.5:1 or more)
+        color: '#158187',
+        textColor: '#ffffff', // Text and icon colour on the category colour (contrast 4.5:1 or more)
         icon: 'photo_camera',
         title: 'PHOTO',
         description: '"Send a photo of ___."',
         badges: ['Photo', '10 minutes', 'Draw 1, keep 1'],
-        answer: 'a photo, or "I cannot answer" if there is none in your hiding zone',
+        answer: 'a photo, or "cannot answer" if there is none in your hiding zone',
         time: '10 minutes',
         reward: 'Then draw 1 card and keep it.',
         rules: [
-            "Use your phone's normal photo shape. Do not crop.",
+            "Use your phone's normal photo shape. Do not crop the photo.",
             'Do not use Google Street View.',
-            'You can cover names, signs and logos.'
+            'You can cover up names, signs and logos.'
         ],
         questions: [
             {
-                subcategory: 'You and what is around you',
+                subcategory: 'Around you',
                 items: [
                     {
                         title: 'Selfie',
@@ -438,13 +448,13 @@ export const questionsData = {
                     {
                         title: 'Sky',
                         question: 'Send a photo of the sky.',
-                        note: 'Put the phone flat on the ground, camera facing up. Use the 1x lens.',
+                        note: 'Put the phone flat on the ground with the camera facing up. Use the 1x lens.',
                         icon: 'cloud'
                     },
                     {
                         title: 'Ground',
                         question: 'Send a photo of the ground.',
-                        note: 'Hold the phone out at arm\'s length, camera facing straight down. Use the 1x lens.',
+                        note: 'Hold the phone at arm\'s length with the camera facing straight down. Use the 1x lens.',
                         icon: 'grass'
                     }
                 ]
@@ -453,27 +463,27 @@ export const questionsData = {
                 subcategory: 'Buildings',
                 items: [
                     {
-                        title: 'Tallest structure you can see',
-                        question: 'Send a photo of the tallest-looking structure you can see.',
-                        note: 'Tallest-looking means the one you look up at most. Show its top and both sides. Put the top in the top third of the photo.',
+                        title: 'Structure you look up at most',
+                        question: 'Send a photo of the structure you have to look up at most to see its top.',
+                        note: 'Choose the one where you tilt your head back furthest to see the top. A low building close to you can beat a tall tower far away. Show its top and both sides. Put the top in the top third of the photo.',
                         icon: 'apartment'
                     },
                     {
-                        title: 'Tallest structure seen from station',
-                        question: 'Stand at an entrance to your station. Send a photo of the tallest-looking structure you can see.',
-                        note: 'You choose the entrance. Show its top and both sides. Put the top in the top third of the photo. The station does not count, unless the building above it has a different use.',
+                        title: 'Structure you look up at most from station',
+                        question: 'Stand at any entrance to your station. Send a photo of the structure you have to look up at most to see its top.',
+                        note: 'Choose the one where you tilt your head back furthest to see the top. A low building close to you can beat a tall tower far away. Show its top and both sides. Put the top in the top third of the photo. The station does not count, unless the building above it has a different use.',
                         icon: 'domain'
                     },
                     {
                         title: 'Building seen from station',
-                        question: 'Stand at an entrance to your station. Send a photo of any building you can see.',
-                        note: 'You choose the entrance. Show its roof and both sides. Put the roof in the top third of the photo.',
+                        question: 'Stand at any entrance to your station. Send a photo of any building you can see.',
+                        note: 'Show its roof and both sides. Put the roof in the top third of the photo.',
                         icon: 'business'
                     },
                     {
                         title: '2 buildings',
                         question: 'Send a photo of 2 buildings.',
-                        note: 'Show the bottom of both buildings and up to 4 storeys.',
+                        note: 'Show the bottom of both buildings and up to 4 floors.',
                         icon: 'location_city'
                     }
                 ]
@@ -484,13 +494,13 @@ export const questionsData = {
                     {
                         title: 'Widest street',
                         question: 'Send a photo of the widest street you can see.',
-                        note: 'Show both sides of the street. It must be on Google Maps.',
+                        note: 'Show both sides of the street. The street must be on Google Maps.',
                         icon: 'follow_the_signs'
                     },
                     {
                         title: 'Sketch of nearest street',
                         question: 'Send a sketch of your nearest street or path.',
-                        note: 'Draw it from one junction to the next. It must be on Google Maps.',
+                        note: 'Draw it from one junction to the next. The street must be on Google Maps.',
                         icon: 'stylus_note'
                     }
                 ]
@@ -501,7 +511,7 @@ export const questionsData = {
                     {
                         title: 'Train platform',
                         question: 'Send a photo of a train platform.',
-                        note: 'Show an area about 2m by 2m. Include 3 things the seekers could find and match.',
+                        note: 'Show an area about 2m by 2m. Include 3 things that the seekers could find.',
                         icon: 'train'
                     }
                 ]
@@ -517,7 +527,7 @@ export const questionsData = {
                     {
                         title: 'Park',
                         question: 'Send a photo of a park.',
-                        note: 'Hold the phone upright. Do not zoom. Stand at least 2m from anything in the way.',
+                        note: 'Hold the phone upright. Do not zoom. Stand at least 2m from anything in front of you.',
                         icon: 'forest'
                     },
                     {
@@ -531,9 +541,9 @@ export const questionsData = {
                 subcategory: 'Shops and restaurants',
                 items: [
                     {
-                        title: 'Restaurant inside',
+                        title: 'Inside a restaurant',
                         question: 'Send a photo of the inside of a restaurant.',
-                        note: 'Take it through a window from outside. Do not zoom.',
+                        note: 'Take the photo through a window from outside. Do not zoom.',
                         icon: 'restaurant'
                     },
                     {
@@ -547,16 +557,16 @@ export const questionsData = {
         ]
     },
     tentacle: {
-        color: '#9372AE',
-        textColor: '#0b0c0c', // Text and icon colour on the category colour (contrast 4.5:1 or more)
+        color: '#ca357c',
+        textColor: '#ffffff', // Text and icon colour on the category colour (contrast 4.5:1 or more)
         icon: 'hub',
         title: 'TENTACLE',
         description: '"Of all the ___ within ___ of me, which are you closest to?"',
         badges: ['Place name', '5 minutes', 'Draw 4, keep 2'],
-        answer: 'the name of the place, or "out of range" if you are not within that distance',
+        answer: 'the name of the place, or "out of range" if you are further away than that',
         time: '5 minutes',
         reward: 'Then draw 4 cards and keep 2.',
-        fill: 'The places are: [list]',
+        fill: '{Thing}: [list]',
         rules: [OUTSIDE],
         gridCols: 2,
         questions: [
@@ -594,9 +604,12 @@ export const questionsData = {
 export const renamedQuestions = {
     'MATCHING:Night tube status': 'MATCHING:Night Tube service',
     'PHOTO:You (selfie)': 'PHOTO:Selfie',
-    'PHOTO:Structure with highest elevation in your sightline': 'PHOTO:Tallest structure you can see',
-    'PHOTO:Structure with highest elevation from station': 'PHOTO:Tallest structure seen from station',
+    'PHOTO:Structure with highest elevation in your sightline': 'PHOTO:Structure you look up at most',
+    'PHOTO:Tallest structure you can see': 'PHOTO:Structure you look up at most',
+    'PHOTO:Structure with highest elevation from station': 'PHOTO:Structure you look up at most from station',
+    'PHOTO:Tallest structure seen from station': 'PHOTO:Structure you look up at most from station',
     'PHOTO:Any building visible from station': 'PHOTO:Building seen from station',
     'PHOTO:Trace nearest street/path': 'PHOTO:Sketch of nearest street',
-    'PHOTO:Restaurant interior': 'PHOTO:Restaurant inside'
+    'PHOTO:Restaurant interior': 'PHOTO:Inside a restaurant',
+    'PHOTO:Restaurant inside': 'PHOTO:Inside a restaurant'
 };

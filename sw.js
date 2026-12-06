@@ -1,16 +1,15 @@
-const CACHE_NAME = 'hider-cheat-sheet-v7';
+const CACHE_NAME = 'hider-cheat-sheet-v8';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './questions-data.js',
+  './tokens.css',
   './styles.css',
-  './vendor/govuk-frontend/govuk-frontend.min.css',
   './vendor/material-symbols/material-symbols-subset.woff2',
-  './vendor/inter/inter-latin-variable.woff2',
   './manifest.json',
   './js/app.js'
   // Note: Icons omitted (don't exist yet)
-  // Note: ES6 module dependencies are cached on demand during fetch
+  // Note: Google Fonts are cached on demand during fetch
 ];
 
 // Install event - cache assets

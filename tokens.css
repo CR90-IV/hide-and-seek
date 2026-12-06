@@ -1,0 +1,23 @@
+/* Tokens: GOV.UK colours (GOV.UK Frontend 6.6.0 values) on the GOV.UK Play shapes and type.
+   GOV.UK has no dark mode; the night values are derived to keep the same roles. */
+:root{color-scheme:light;
+--table:#f4f8fb;--table-dot:#d2e2f1;--surface:#ffffff;--well:#f3f3f3;
+--ink:#0b0c0c;--on-ink:#ffffff;--ink-secondary:#484949;--line:#cecece;--line-strong:#858686;
+--link:#1a65a6;--success:#0f7a52;--danger:#ca3535;--focus:#ffdd00;--on-focus:#0b0c0c;
+--mast:#1d70b8;--dot:#00ffe0;
+--btn:#0f7a52;--btn-on:#ffffff;--btn-drop:#083d29;
+--tint-green:#cfe4dc;--tint-orange:#fde4d7;--tint-blue:#d2e2f1;
+--shadow-piece:0 3px 0 #0b0c0c;--shadow-press:0 1px 0 #0b0c0c;
+--font-display:"Bricolage Grotesque","Figtree",Arial,sans-serif;--font-sans:Figtree,"Helvetica Neue",Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;
+--table:#0f1112;--table-dot:#1f2529;--surface:#1b1d1e;--well:#26292b;
+--ink:#f3f3f3;--on-ink:#0b0c0c;--ink-secondary:#b1b4b6;--line:#383a3c;--line-strong:#858686;
+--link:#8eb8dc;--success:#5bbf94;--danger:#f08b8b;--mast:#0f385c;
+--tint-green:#12382a;--tint-orange:#44271a;--tint-blue:#14324d;
+--shadow-piece:0 3px 0 #000000;--shadow-press:0 1px 0 #000000}}
+:root[data-theme=dark]{color-scheme:dark;
+--table:#0f1112;--table-dot:#1f2529;--surface:#1b1d1e;--well:#26292b;
+--ink:#f3f3f3;--on-ink:#0b0c0c;--ink-secondary:#b1b4b6;--line:#383a3c;--line-strong:#858686;
+--link:#8eb8dc;--success:#5bbf94;--danger:#f08b8b;--mast:#0f385c;
+--tint-green:#12382a;--tint-orange:#44271a;--tint-blue:#14324d;
+--shadow-piece:0 3px 0 #000000;--shadow-press:0 1px 0 #000000}
