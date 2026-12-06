@@ -1,152 +1,31 @@
 <!DOCTYPE html>
-<html lang="en" class="govuk-template">
-
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>Questions – Hide and seek</title>
-
-    <!-- GOV.UK Frontend 6.6.0, compiled with Inter (GDS Transport is for GOV.UK only) -->
-    <link rel="stylesheet" href="vendor/govuk-frontend/govuk-frontend.min.css">
-    <link rel="stylesheet" href="styles.css">
-
-    <!-- PWA Support -->
-    <link rel="manifest" href="./manifest.json">
-    <meta name="theme-color" content="#ffffff">
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <meta name="apple-mobile-web-app-title" content="Hider">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Questions – Hide and seek</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600;650;700&display=swap">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1b1d1e" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Hider">
 </head>
-
-<body class="govuk-template__body">
-    <a href="#main-content" class="govuk-skip-link">Skip to main content</a>
-
-    <!-- Header: service name and navigation in one bar -->
-    <header class="app-header">
-        <div class="govuk-width-container app-header__inner">
-            <a href="#questions" class="app-header__brand">
-                <span class="app-header__mark" aria-hidden="true">
-                    <span></span><span></span><span></span><span></span><span></span><span></span>
-                </span>
-                Hide and seek
-            </a>
-            <nav aria-label="Menu" class="app-nav">
-                <ul class="app-nav__list">
-                    <li class="app-nav__item" data-view="detail"><a class="app-nav__link" href="#questions"><span class="app-icon app-nav__icon" aria-hidden="true">view_list</span><span class="app-nav__label">Questions</span></a></li>
-                    <li class="app-nav__item" data-view="overview"><a class="app-nav__link" href="#overview"><span class="app-icon app-nav__icon" aria-hidden="true">grid_view</span><span class="app-nav__label">Overview</span></a></li>
-                    <li class="app-nav__item" data-view="history"><a class="app-nav__link" href="#history"><span class="app-icon app-nav__icon" aria-hidden="true">history</span><span class="app-nav__label">History</span></a></li>
-                    <li class="app-nav__item" data-view="settings"><a class="app-nav__link" href="#settings"><span class="app-icon app-nav__icon" aria-hidden="true">settings</span><span class="app-nav__label">Settings</span></a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
-
-    <div class="govuk-width-container">
-        <main class="govuk-main-wrapper" id="main-content">
-
-            <!-- Search (Questions and Overview only) -->
-            <div id="search-container" class="govuk-form-group app-search" role="search">
-                <label class="govuk-label govuk-label--s" for="search-input">Search questions</label>
-                <div class="app-search__row">
-                    <input class="govuk-input" id="search-input" name="search" type="search"
-                        spellcheck="false" autocomplete="off">
-                    <button type="button" id="clear-search" class="govuk-button govuk-button--secondary app-search__clear">
-                        Clear
-                    </button>
-                </div>
-                <p id="search-results-count" class="govuk-body-s govuk-!-margin-top-2 govuk-!-margin-bottom-0" aria-live="polite"></p>
-            </div>
-
-            <!-- Questions view -->
-            <div id="normal-view" class="app-view">
-                <h1 class="govuk-heading-l app-view__heading">Questions</h1>
-                <p class="govuk-body app-view__intro">Select a question to copy it. It is then marked as asked.</p>
-
-                <nav id="quick-jump" class="app-jump" aria-label="Jump to a category">
-                    <!-- Contents list is rendered here -->
-                </nav>
-
-                <div id="questions-grid">
-                    <!-- Questions are rendered here -->
-                </div>
-            </div>
-
-            <!-- Overview view -->
-            <div id="overview-view" class="app-view hidden">
-                <h1 class="govuk-heading-l app-view__heading">Overview</h1>
-                <p class="govuk-body app-view__intro">Select a question to copy it. Select it again to mark it as not asked.</p>
-                <div class="overview-container">
-                    <!-- Overview is rendered here -->
-                </div>
-            </div>
-
-            <!-- History view -->
-            <div id="history-view" class="app-view hidden">
-                <h1 class="govuk-heading-l app-view__heading">History</h1>
-                <p class="govuk-body">Questions you copied, most recent first.</p>
-                <div id="history-list" class="history-list">
-                    <!-- History is rendered here -->
-                </div>
-                <button type="button" id="clear-history" class="govuk-button govuk-button--secondary">
-                    Clear history
-                </button>
-            </div>
-
-            <!-- Settings view -->
-            <div id="settings-view" class="app-view hidden">
-                <h1 class="govuk-heading-l app-view__heading">Settings</h1>
-
-                <div class="govuk-form-group">
-                    <fieldset class="govuk-fieldset">
-                        <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">
-                            <h2 class="govuk-fieldset__heading">What happens when you select a question?</h2>
-                        </legend>
-                        <div class="govuk-radios" data-module="govuk-radios">
-                            <div class="govuk-radios__item">
-                                <input class="govuk-radios__input" id="whatsapp-mode" name="whatsapp-mode" type="radio"
-                                    value="clipboard" aria-describedby="whatsapp-mode-hint" checked>
-                                <label class="govuk-label govuk-radios__label" for="whatsapp-mode">Copy to clipboard</label>
-                                <div id="whatsapp-mode-hint" class="govuk-hint govuk-radios__hint">This is the default.</div>
-                            </div>
-                            <div class="govuk-radios__item">
-                                <input class="govuk-radios__input" id="whatsapp-mode-2" name="whatsapp-mode" type="radio"
-                                    value="deeplink" aria-describedby="whatsapp-mode-2-hint">
-                                <label class="govuk-label govuk-radios__label" for="whatsapp-mode-2">Open in WhatsApp</label>
-                                <div id="whatsapp-mode-2-hint" class="govuk-hint govuk-radios__hint">Opens WhatsApp with the message filled in.</div>
-                            </div>
-                        </div>
-                    </fieldset>
-                </div>
-
-                <h2 class="govuk-heading-m">Start a new game</h2>
-                <div class="govuk-warning-text">
-                    <span class="govuk-warning-text__icon" aria-hidden="true">!</span>
-                    <strong class="govuk-warning-text__text">
-                        <span class="govuk-visually-hidden">Warning</span>
-                        This marks all questions as not asked and deletes your history.
-                    </strong>
-                </div>
-                <button type="button" id="reset-all" class="govuk-button govuk-button--warning">
-                    Reset all questions
-                </button>
-            </div>
-
-        </main>
-    </div>
-
-    <!-- Copy confirmation (notification banner, fixed to the bottom of the screen) -->
-    <div id="toast" class="govuk-notification-banner govuk-notification-banner--success app-toast hidden"
-        role="status" aria-live="polite">
-        <div class="govuk-notification-banner__content app-toast__content">
-            <p class="govuk-notification-banner__heading app-toast__text" id="toast-text">Copied to clipboard</p>
-            <button type="button" id="undo-btn" class="govuk-button govuk-button--secondary app-toast__undo hidden">
-                Undo
-            </button>
-        </div>
-    </div>
-
-    <script type="module" src="js/app.js"></script>
+<body>
+<header class="head"><div class="wrap head__in" id="bar"><span class="brand"><b>Hide and seek</b> <span>Questions</span></span></div></header>
+<div class="phase-shell" id="phase-shell" hidden><div class="wrap" id="phase"></div></div>
+<main id="main" class="wrap" aria-live="off"><p class="lead">Loading questions…</p></main>
+<div id="sheet" class="sheet" hidden><div class="sheet__panel" role="dialog" aria-modal="true" aria-labelledby="sheet-title" id="sheet-body"></div></div>
+<p id="flash" class="flash" role="status" hidden></p>
+<script type="module" src="js/app.js"></script>
+<script>
+if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+</script>
 </body>
-
 </html>
